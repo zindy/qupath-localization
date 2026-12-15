@@ -5,9 +5,7 @@ QuPath in your own language
 
 Most resource files were generated for QuPath 0.6.0. The Chinese resource file currently includes all core GUI keys through QuPath 0.7.0.
 
-The Russian resource file includes all 894 core GUI keys from QuPath 0.7.1. Structural validation and independent translation review are complete. On the tested Windows 0.7.1 package, QuPath detects the Russian resource bundle, but visual testing is blocked because the bundled runtime does not expose `jdk.localedata` or Russian locales.
-
-Note: the tested official QuPath 0.7.0 macOS arm64 package exposes only English in the language drop-down because its bundled runtime omits the `jdk.localedata` module. This is separate from the resource-file compatibility.
+The Russian resource file includes all 894 core GUI keys from QuPath 0.7.1. Structural validation and independent translation review are complete. On Windows with QuPath 0.7.1, the Russian menus were verified after restarting with the startup script described below. A full visual review is still pending.
 
 Download any of the resource files in gui-localization folder and drag and drop them into the QuPath window. Then apply the new language by selecting it in the drop-down menu in Preferences -> Language & Regions -> User-interface.
 
@@ -16,6 +14,14 @@ With version 0.6.0, you may need to restart QuPath after changing the language. 
 The other resource files were originally automatically generated with [DeepL](https://www.deepl.com) and may not be entirely accurate. Feel free to amend the strings and send me a pull request.
 
 Also, let me know if there is a language you want me to add.
+
+## Language selection workaround for QuPath 0.7.x
+
+If QuPath detects your translation but lists only English under **Preferences → Language & Regions → User-interface**, try the [startup script and setup instructions](https://github.com/AleksandrUlianov/qupath-ru-localization#russian-startup-script).
+
+The script was tested with Russian on Windows using QuPath 0.7.1. It applies the translation at startup without changing the language list. For other translations, replacing `ru` with the corresponding language tag may work, but this has not been tested.
+
+The tested Windows 0.7.1 and macOS arm64 0.7.0 packages both showed only English in the language list. Their bundled Java runtimes lacked `jdk.localedata`. See [QuPath issue #2265](https://github.com/qupath/qupath/issues/2265) for the Windows diagnostics and proposed fix.
 
 ## Russian localization: provenance and license
 
