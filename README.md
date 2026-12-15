@@ -17,9 +17,9 @@ Also, let me know if there is a language you want me to add.
 
 ## Language selection workaround for QuPath 0.7.x
 
-If QuPath detects your translation but lists only English under **Preferences → Language & Regions → User-interface**, try the [startup script and setup instructions](https://github.com/AleksandrUlianov/qupath-ru-localization#russian-startup-script).
+If QuPath detects your translation but lists only English under **Preferences → Language & Regions → User-interface**, try the [startup script and setup instructions](https://github.com/AleksandrUlianov/qupath-ru-localization#language-selection-workaround).
 
-The script was tested with Russian on Windows using QuPath 0.7.1. It applies the translation at startup without changing the language list. For other translations, replacing `ru` with the corresponding language tag may work, but this has not been tested.
+The script was tested with Russian on Windows using QuPath 0.7.1. It applies the translation at startup without changing the language list. The example uses `languageTag = "ru"`. For another translation, set `languageTag` to match the installed file, for example `de` for `_de.properties`, `zh` for `_zh.properties` or `zh-CN` for `_zh_CN.properties`. Other languages have not been tested with this workaround.
 
 The tested Windows 0.7.1 and macOS arm64 0.7.0 packages both showed only English in the language list. Their bundled Java runtimes lacked `jdk.localedata`. See [QuPath issue #2265](https://github.com/qupath/qupath/issues/2265) for the Windows diagnostics and proposed fix.
 
